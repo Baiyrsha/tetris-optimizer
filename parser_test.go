@@ -27,7 +27,7 @@ func TestParseFileInvalid(t *testing.T) {
 		content string
 	}{
 		{"empty file", ""},
-		{"too many hashes", "####\n....\n....\n....\n"},
+		{"too many hashes", "#####\n....\n....\n....\n"},
 		{"wrong char", "#ab#\n....\n....\n....\n"},
 		{"short line", "#.\n....\n....\n....\n"},
 		{"disconnected", "#...\n....\n....\n...#\n"},

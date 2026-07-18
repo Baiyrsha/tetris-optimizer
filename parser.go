@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"sort"
 	"strings"
 )
 
@@ -149,10 +150,19 @@ func normalize(cells [4]Point) [4]Point {
 		}
 	}
 
-	var result [4]Point
-	for i := 0; i < 4; i++ {
-		result[i] = Point{X: cells[i].X - minX, Y: cells[i].Y - minY}
+	result := [4]Point{
+		{X: cells[0].X - minX, Y: cells[0].Y - minY},
+		{X: cells[1].X - minX, Y: cells[1].Y - minY},
+		{X: cells[2].X - minX, Y: cells[2].Y - minY},
+		{X: cells[3].X - minX, Y: cells[3].Y - minY},
 	}
+
+	sort.Slice(result[:], func(i, j int) bool {
+		if result[i].Y == result[j].Y {
+			return result[i].X < result[j].X
+		}
+		return result[i].Y < result[j].Y
+	})
 
 	return result
 }
